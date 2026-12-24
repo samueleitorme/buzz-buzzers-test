@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Generado por tools/build-pages.js: edita index.html -->
+<html lang="pt" data-page="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#01030a" />
+    <!-- seo -->
+    <title>Testar comandos Buzz! da PS2 e PS3 | Buzz Buzzers Test</title>
+    <meta name="description" content="Verifique grátis se os seus comandos Buzz! da PS2 e PS3 funcionam. Ligue-os ao PC por USB e teste os 20 botões no navegador, sem instalar nada." />
+    <link rel="canonical" href="https://samueleitorme.github.io/buzz-buzzers-test/pt/" />
+    <link rel="alternate" hreflang="es" href="https://samueleitorme.github.io/buzz-buzzers-test/es/" />
+    <link rel="alternate" hreflang="en" href="https://samueleitorme.github.io/buzz-buzzers-test/" />
+    <link rel="alternate" hreflang="fr" href="https://samueleitorme.github.io/buzz-buzzers-test/fr/" />
+    <link rel="alternate" hreflang="de" href="https://samueleitorme.github.io/buzz-buzzers-test/de/" />
+    <link rel="alternate" hreflang="it" href="https://samueleitorme.github.io/buzz-buzzers-test/it/" />
+    <link rel="alternate" hreflang="pt" href="https://samueleitorme.github.io/buzz-buzzers-test/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://samueleitorme.github.io/buzz-buzzers-test/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Buzz! Controller Tester" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content="https://samueleitorme.github.io/buzz-buzzers-test/pt/" />
+    <meta property="og:title" content="Testar comandos Buzz! da PS2 e PS3 | Buzz Buzzers Test" />
+    <meta property="og:description" content="Verifique grátis se os seus comandos Buzz! da PS2 e PS3 funcionam. Ligue-os ao PC por USB e teste os 20 botões no navegador, sem instalar nada." />
+    <meta property="og:image" content="https://samueleitorme.github.io/buzz-buzzers-test/media/share_en.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Testar comandos Buzz! da PS2 e PS3 | Buzz Buzzers Test" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Buzz! Controller Tester","alternateName":"Buzz Buzzers Test","url":"https://samueleitorme.github.io/buzz-buzzers-test/pt/","description":"Verifique grátis se os seus comandos Buzz! da PS2 e PS3 funcionam. Ligue-os ao PC por USB e teste os 20 botões no navegador, sem instalar nada.","inLanguage":"pt","image":"https://samueleitorme.github.io/buzz-buzzers-test/media/share_en.jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"samueleitorme","url":"https://samueleitor.me/"},"sameAs":"https://github.com/samueleitorme/buzz-buzzers-test"}</script>
+    <!-- /seo -->
+    <link rel="icon" href="../media/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="stage" class="boot"></div>
+
+    <section class="screen" id="power">
+      <button id="on"><span id="led"></span><span data-t="power">Prima para ligar</span></button>
+    </section>
+    <section class="screen" id="boot" hidden>
+      <h1 id="logo">Buzz! Controller Tester</h1>
+      <p id="by">by @samueleitorme</p>
+      <button id="skip" data-t="skip">Saltar intro</button>
+    </section>
+    <section class="screen" id="menu" hidden>
+      <h1>Buzz! Controller Tester</h1>
+      <nav>
+        <button data-go="test" data-t="test">Testar comandos</button><button data-go="config" data-t="config">Configuração</button
+        ><button data-go="info" data-t="info">Informação</button>
+      </nav>
+      <p class="hints">
+        <span style="--c: var(--red)" data-t="enter">Entrar</span><span style="--c: var(--blue)" data-t="up">Subir</span
+        ><span style="--c: var(--yellow)" data-t="down">Descer</span>
+      </p>
+    </section>
+    <section class="screen" id="test" hidden>
+      <button class="back" data-go="menu" data-t="back">‹ Voltar</button>
+      <h2 data-t="test">Testar comandos</h2>
+      <p id="stat" role="status"></p>
+      <div id="pads"></div>
+      <div id="foot">
+        <div>
+          <p id="last" aria-live="polite"></p>
+          <div id="pips" aria-hidden="true"></div>
+        </div>
+        <div id="acts">
+          <button id="pack"></button><button id="demo" data-t="demo">Ver demo</button
+          ><button id="reset" data-t="reset">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="config" hidden>
+      <button class="back" data-go="menu" data-t="back">‹ Voltar</button>
+      <h2 data-t="config">Configuração</h2>
+      <div class="rows">
+        <button data-set="lang"></button><button data-set="vol"></button><button data-set="pack"></button
+        ><button data-set="intro"></button><button data-set="tv"></button
+        ><button id="replay" data-t="replay">Ver a intro outra vez</button>
+      </div>
+    </section>
+    <section class="screen" id="info" hidden>
+      <button class="back" data-go="menu" data-t="back">‹ Voltar</button>
+      <h2 data-t="info">Informação</h2>
+      <div>
+        <p data-t="about">Verifique os 20 botões dos seus comandos Buzz! no navegador, sem instalar nada.</p>
+        <p data-t="towers">As torres da intro crescem com cada botão testado. Quanto mais usar a ferramenta, mais alta será a sua cidade.</p>
+        <p>
+          <a href="https://github.com/samueleitorme/buzz-buzzers-test"
+            >github.com/samueleitorme/buzz-buzzers-test</a
+          >
+        </p>
+        <p>by <a href="https://samueleitor.me/">@samueleitorme</a></p>
+      </div>
+    </section>
+    <canvas id="cur" aria-hidden="true"></canvas>
+    <div id="tv"></div>
+    <div id="veil"></div>
+
+    <noscript
+      >Activa JavaScript para probar tus mandos. / Enable JavaScript to test your controllers.</noscript
+    >
+    <script src="../js/vendor/three.min.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/sound.js"></script>
+    <script src="../js/models.js"></script>
+    <script src="../js/index.js"></script>
+  </body>
+</html>

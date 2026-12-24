@@ -24,6 +24,10 @@
   } catch (e) {
     /* sin almacenamiento: valores por defecto */
   }
+  /* cada idioma tiene su página (/es/, /fr/…) y manda sobre lo guardado; la raíz detecta el idioma */
+  const pageLang = document.documentElement.dataset.page,
+    root = new URL(pageLang ? "../" : "./", location.href);
+  if (T[pageLang]) S.lang = pageLang;
   const save = () => {
     try {
       localStorage.setItem("buzz-tester", JSON.stringify(S));
@@ -131,6 +135,7 @@
   }
   function words() {
     document.documentElement.lang = S.lang;
+    document.title = t("title");
     $$("[data-t]").forEach((e) => (e.textContent = t(e.dataset.t)));
     const val = {
       lang: T[S.lang].name,
@@ -186,6 +191,8 @@
     if (k === "lang") {
       const l = Object.keys(T);
       S.lang = l[(l.indexOf(S.lang) + d + l.length) % l.length];
+      if (location.protocol.startsWith("http"))
+        history.replaceState(null, "", new URL(S.lang === "en" ? "./" : S.lang + "/", root));
     } else if (k === "vol") {
       S.vol = (S.vol + d + 4) % 4;
       sound.volume();
