@@ -1,15 +1,18 @@
-# Buzz Buzzers Test (en)
+# Buzz Buzzers Test: Buzz! controller tester for PS2 and PS3
 
-![Buzz Buzzers](./media/cover-image_en.png)
+![Buzz Buzzers Test, a tester for PS2 and PS3 Buzz! controllers](./media/cover-image_en.png)
 
-Buzz Buzzers Test is a simple tool to check the functionality of Buzz controllers using a USB connection. Buzz controllers are trivia and buzzer controllers used in interactive games. This project provides an easy and quick way to verify if the Buzz controllers are properly connected and functioning as expected.
+**[Test my Buzz! controllers now](https://samueleitorme.github.io/buzz-buzzers-test/)**: free, in the browser, with nothing to install.
+
+Buzz Buzzers Test is a web tool to check whether Buzz! controllers (the buzzers from the Buzz! quiz games for PlayStation 2 and PlayStation 3) work when connected to a computer by USB. It tests all 20 buttons on the four controllers and shows you right away which ones respond.
 
 [Léeme en español](README.md)
 
 ## Requirements
 
 - Computer with available USB ports.
-- Buzz controller .
+- PS2 or PS3 Buzz! controllers.
+- A browser that can read controllers, such as Chrome, Edge or Firefox.
 
 ## How to use
 
@@ -28,26 +31,28 @@ Buzz Buzzers Test is a simple tool to check the functionality of Buzz controller
 - Animated intro and menu inspired by year-2000 consoles. The towers in the intro grow with every button you test.
 - All four controllers in 3D, reacting in real time.
 - Two sound sets for the buttons: real click and drum kit.
-- Spanish, English, French, German, Italian and Portuguese.
+- In [Spanish](https://samueleitorme.github.io/buzz-buzzers-test/es/), [English](https://samueleitorme.github.io/buzz-buzzers-test/), [French](https://samueleitorme.github.io/buzz-buzzers-test/fr/), [German](https://samueleitorme.github.io/buzz-buzzers-test/de/), [Italian](https://samueleitorme.github.io/buzz-buzzers-test/it/) and [Portuguese](https://samueleitorme.github.io/buzz-buzzers-test/pt/).
 - Configurable volume, intro and TV filter. Settings are saved in your browser.
 
 To use it offline, download the repository and open `index.html`. There is nothing to build.
 
+If you change `index.html` or the texts in `js/i18n.js`, run `node tools/build-pages.js` to update each language's page and the sitemap.
+
 ## Screenshots
 
-![Intro](./media/Buzz-Intro.jpg)
+![Animated intro of Buzz Buzzers Test](./media/Buzz-Intro.jpg)
 
 > Intro.
 
-![Menu](./media/Buzz-Menu.jpg)
+![Main menu of the Buzz! controller tester](./media/Buzz-Menu.jpg)
 
 > Main menu.
 
-![Controller connected](./media/Buzz-Connected.jpg)
+![Testing all 20 buttons with the Buzz! controllers connected](./media/Buzz-Connected.jpg)
 
 > Successful detection of a Buzz controller.
 
-![Waiting for a controller](./media/Buzz-Disconnected.jpg)
+![Tester waiting for a Buzz! controller to be connected by USB](./media/Buzz-Disconnected.jpg)
 
 > Waiting for a controller.
 

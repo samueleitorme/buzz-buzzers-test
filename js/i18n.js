@@ -1,7 +1,10 @@
-/* Textos de la interfaz. Para añadir un idioma, copia un bloque y tradúcelo. */
+/* Textos de la interfaz. Para añadir un idioma, copia un bloque, tradúcelo y ejecuta
+   `node tools/build-pages.js` para crear su página. */
 const LANGUAGES = {
   es: {
     name: "Español",
+    title: "Probador de mandos Buzz! de PS2 y PS3 | Buzz Buzzers Test",
+    desc: "Comprueba gratis en el navegador si tus mandos Buzz! de PS2 y PS3 funcionan. Conéctalos al PC por USB y prueba los 20 botones, sin instalar nada.",
     pack: "Sonido de los mandos",
     packs: ["Clic real", "Batería"],
     power: "Pulsa para encender",
@@ -40,6 +43,8 @@ const LANGUAGES = {
   },
   en: {
     name: "English",
+    title: "Buzz! Controller Tester for PS2 and PS3 Buzzers | Buzz Buzzers Test",
+    desc: "Free online tester for PS2 and PS3 Buzz! buzzers. Plug your controllers into a PC by USB and check all 20 buttons in the browser, with nothing to install.",
     pack: "Button sounds",
     packs: ["Real click", "Drum kit"],
     power: "Press to power on",
@@ -78,6 +83,8 @@ const LANGUAGES = {
   },
   fr: {
     name: "Français",
+    title: "Testeur de manettes Buzz! PS2 et PS3 | Buzz Buzzers Test",
+    desc: "Vérifiez gratuitement si vos manettes Buzz! de PS2 et PS3 fonctionnent. Branchez-les en USB sur un PC et testez les 20 boutons dans le navigateur.",
     pack: "Son des manettes",
     packs: ["Clic réel", "Batterie"],
     power: "Appuyez pour allumer",
@@ -116,6 +123,8 @@ const LANGUAGES = {
   },
   de: {
     name: "Deutsch",
+    title: "Buzz!-Controller testen: PS2- und PS3-Buzzer | Buzz Buzzers Test",
+    desc: "Teste kostenlos, ob deine Buzz!-Controller für PS2 und PS3 funktionieren. Per USB an den PC anschließen und alle 20 Tasten im Browser prüfen.",
     pack: "Tastenklang",
     packs: ["Echter Klick", "Schlagzeug"],
     power: "Zum Einschalten drücken",
@@ -154,6 +163,8 @@ const LANGUAGES = {
   },
   it: {
     name: "Italiano",
+    title: "Test dei controller Buzz! per PS2 e PS3 | Buzz Buzzers Test",
+    desc: "Controlla gratis se i tuoi controller Buzz! per PS2 e PS3 funzionano. Collegali al PC via USB e prova tutti i 20 pulsanti nel browser.",
     pack: "Suono dei pulsanti",
     packs: ["Clic reale", "Batteria"],
     power: "Premi per accendere",
@@ -192,6 +203,8 @@ const LANGUAGES = {
   },
   pt: {
     name: "Português",
+    title: "Testar comandos Buzz! da PS2 e PS3 | Buzz Buzzers Test",
+    desc: "Verifique grátis se os seus comandos Buzz! da PS2 e PS3 funcionam. Ligue-os ao PC por USB e teste os 20 botões no navegador, sem instalar nada.",
     pack: "Som dos botões",
     packs: ["Clique real", "Bateria"],
     power: "Prima para ligar",
