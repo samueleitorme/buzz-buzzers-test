@@ -1,84 +1,103 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10131c">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#01030a" />
     <title>Buzz! Controller Tester</title>
-    <meta name="description" content="Comprueba los 20 botones de tus mandos Buzz! de PS2 y PS3 desde el navegador.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://samueleitorme.github.io/buzz-buzzers-test/">
-    <meta property="og:title" content="Buzz! Controller Tester">
-    <meta property="og:description" content="Diagnostica tus mandos Buzz! y comprueba sus 20 botones.">
-    <meta property="og:image" content="./media/cover-image_es.png">
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/buzz-buttons.css">
-    <link rel="icon" href="./media/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta
+      name="description"
+      content="Comprueba los 20 botones de tus mandos Buzz! de PS2 y PS3 desde el navegador."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://samueleitorme.github.io/buzz-buzzers-test/" />
+    <meta property="og:title" content="Buzz! Controller Tester" />
+    <meta property="og:description" content="Diagnostica tus mandos Buzz! y comprueba sus 20 botones." />
+    <meta
+      property="og:image"
+      content="https://samueleitorme.github.io/buzz-buzzers-test/media/cover-image_es.png"
+    />
+    <link rel="icon" href="./media/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#main-content" aria-label="Ir al probador Buzz">
-        <img src="./media/favicon.svg" alt="" width="42" height="50">
-        <span>
-          <strong>Buzz! Controller Tester</strong>
-          <small>PS2 · PS3 · USB</small>
-        </span>
-      </a>
-      <a href="https://github.com/samueleitorme/buzz-buzzers-test" class="github-repo" target="_blank" rel="noreferrer">
-        <span aria-hidden="true">⌘</span> Ver repositorio
-      </a>
-    </header>
+    <div id="stage" class="boot"></div>
 
-    <main id="main-content">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Diagnóstico de mandos</p>
-        <h1 id="page-title">Comprueba cada botón. Sin instalar nada.</h1>
-        <p>Conecta el adaptador Buzz! por USB y pulsa cualquier botón para empezar la prueba.</p>
-      </section>
-
-      <section class="diagnostic-panel" aria-label="Estado de la prueba">
-        <div class="connection-status is-waiting" id="connection-status" role="status" aria-live="polite">
-          <span class="status-dot" aria-hidden="true"></span>
-          <div>
-            <strong id="status-title">Esperando un mando</strong>
-            <p id="status-message">Conecta el adaptador y pulsa cualquier botón.</p>
-          </div>
-        </div>
-        <div class="progress-area">
-          <div class="progress-heading">
-            <span>Prueba completada</span>
-            <strong id="progress-text">0 / 20</strong>
-          </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-labelledby="progress-text">
-            <span id="progress-bar"></span>
-          </div>
-        </div>
-        <button class="reset-button" id="reset-test" type="button">Reiniciar prueba</button>
-      </section>
-
-      <section class="help-card" aria-labelledby="help-title">
-        <div class="help-icon" aria-hidden="true">1</div>
+    <section class="screen" id="power">
+      <button id="on"><span id="led"></span><span data-t="power"></span></button>
+    </section>
+    <section class="screen" id="boot" hidden>
+      <h1 id="logo">Buzz! Controller Tester</h1>
+      <p id="by">by @samueleitorme</p>
+      <button id="skip" data-t="skip"></button>
+    </section>
+    <section class="screen" id="menu" hidden>
+      <h1>Buzz! Controller Tester</h1>
+      <nav>
+        <button data-go="test" data-t="test"></button><button data-go="config" data-t="config"></button
+        ><button data-go="info" data-t="info"></button>
+      </nav>
+      <p class="hints">
+        <span style="--c: var(--red)" data-t="enter"></span><span style="--c: var(--blue)" data-t="up"></span
+        ><span style="--c: var(--yellow)" data-t="down"></span>
+      </p>
+    </section>
+    <section class="screen" id="test" hidden>
+      <button class="back" data-go="menu" data-t="back"></button>
+      <h2 data-t="test"></h2>
+      <p id="stat" role="status"></p>
+      <div id="pads"></div>
+      <div id="foot">
         <div>
-          <h2 id="help-title">Cómo comprobarlo</h2>
-          <p>Los botones se iluminan mientras los pulsas y se quedan marcados cuando ya han respondido.</p>
+          <p id="last" aria-live="polite"></p>
+          <div id="pips" aria-hidden="true"></div>
         </div>
-      </section>
-
-      <section class="controllers-section" aria-label="Mandos y botones">
-        <div class="section-heading">
-          <h2>Tus mandos</h2>
-          <p id="test-summary">Pulsa los 20 botones para completar el diagnóstico.</p>
+        <div id="acts">
+          <button id="pack"></button><button id="demo" data-t="demo"></button
+          ><button id="reset" data-t="reset"></button>
         </div>
-        <div class="buzz-controllers" id="buzz-controllers"></div>
-      </section>
-    </main>
+      </div>
+    </section>
+    <section class="screen" id="config" hidden>
+      <button class="back" data-go="menu" data-t="back"></button>
+      <h2 data-t="config"></h2>
+      <div class="rows">
+        <button data-set="lang"></button><button data-set="vol"></button><button data-set="pack"></button
+        ><button data-set="intro"></button><button data-set="tv"></button
+        ><button id="replay" data-t="replay"></button>
+      </div>
+    </section>
+    <section class="screen" id="info" hidden>
+      <button class="back" data-go="menu" data-t="back"></button>
+      <h2 data-t="info"></h2>
+      <div>
+        <p data-t="about"></p>
+        <p data-t="towers"></p>
+        <p>
+          <a href="https://github.com/samueleitorme/buzz-buzzers-test"
+            >github.com/samueleitorme/buzz-buzzers-test</a
+          >
+        </p>
+        <p>by <a href="https://samueleitor.me/">@samueleitorme</a></p>
+      </div>
+    </section>
+    <canvas id="cur" aria-hidden="true"></canvas>
+    <div id="tv"></div>
+    <div id="veil"></div>
 
-    <footer>
-      <p>Hecho con <span aria-label="amor">♥</span> por <a href="https://samueleitor.me/">@samueleitorme</a>.</p>
-    </footer>
-    <script src="js/index.js"></script>
+    <noscript
+      >Activa JavaScript para probar tus mandos. / Enable JavaScript to test your controllers.</noscript
+    >
+    <script src="./js/vendor/three.min.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/sound.js"></script>
+    <script src="./js/models.js"></script>
+    <script src="./js/index.js"></script>
   </body>
 </html>
